@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing Landing Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <div class="container">
+        <header class="form-header">
+            <img src="https://i.ibb.co/C3gNfbyZ/Chat-GPT-Image-24-de-nov-de-2025-21-31-07.png" alt="Logo" class="logo">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+                <div class="steps-indicator">
+                    <span class="step active" data-step="1">1</span>
+                    <span class="step" data-step="2">2</span>
+                    <span class="step" data-step="3">3</span>
+                    <span class="step" data-step="4">4</span>
+                </div>
+            </div>
+        </header>
+
+        <form id="briefing-form" onsubmit="return false;">
+            <!-- Step 1: Identificação Básica -->
+            <div class="form-step active" id="step-1">
+                <h2>Identificação Básica</h2>
+                <p class="step-desc">Vamos começar com seus dados de contato.</p>
+                
+                <div class="input-group">
+                    <label for="companyName">Nome da Empresa <span class="required">*</span></label>
+                    <input type="text" id="companyName" name="companyName" placeholder="Sua Empresa Ltda" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="whatsapp">WhatsApp de Contato <span class="required">*</span></label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 9 9999-9999" maxlength="16" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="currentSite">Site Atual (Opcional)</label>
+                    <input type="url" id="currentSite" name="currentSite" placeholder="https://exemplo.com.br">
+                </div>
+
+                <div class="step-actions right">
+                    <button type="button" class="btn-next" onclick="nextStep(2)">Próximo</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Estratégia e Público -->
+            <div class="form-step" id="step-2">
+                <h2>Estratégia e Público</h2>
+                <p class="step-desc">Entendendo seu objetivo e alvo.</p>
+
+                <div class="input-group">
+                    <label>Objetivo Principal <span class="required">*</span></label>
+                    <div class="radio-options">
+                        <label class="radio-card">
+                            <input type="radio" name="objective" value="Gerar Leads" required>
+                            <span>Gerar Leads</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="objective" value="Venda Direta">
+                            <span>Venda Direta</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="objective" value="Autoridade/Portfólio">
+                            <span>Autoridade / Portfólio</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="objective" value="Outro">
+                            <span>Outro</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="targetAudience">Público-Alvo <span class="required">*</span></label>
+                    <textarea id="targetAudience" name="targetAudience" required placeholder="Quem compra de você? Idade, interesses, dores..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="competitors">Principais Concorrentes/Referências</label>
+                    <textarea id="competitors" name="competitors" placeholder="Sites que você gosta ou de concorrentes"></textarea>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep(1)">Voltar</button>
+                    <button type="button" class="btn-next" onclick="nextStep(3)">Próximo</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Ativos e Conteúdo -->
+            <div class="form-step" id="step-3">
+                <h2>Ativos e Conteúdo</h2>
+                <p class="step-desc">O que você já tem em mãos?</p>
+
+                <div class="input-group">
+                    <label>Possui Identidade Visual? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="hasIdentity" value="Sim" required> Sim</label>
+                        <label><input type="radio" name="hasIdentity" value="Não"> Não</label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Precisa que a gente desenvolva a Copy (textos)? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="needsCopy" value="Sim" required> Sim</label>
+                        <label><input type="radio" name="needsCopy" value="Não"> Não</label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Material de Apoio <span class="required">*</span></label>
+                    <select name="supportMaterial" id="supportMaterial" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="Tenho fotos e vídeos profissionais">Tenho fotos e vídeos profissionais</option>
+                        <option value="Não tenho material">Não tenho material, preciso de auxílio</option>
+                    </select>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep(2)">Voltar</button>
+                    <button type="button" class="btn-next" onclick="nextStep(4)">Próximo</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Prazo e Investimento -->
+            <div class="form-step" id="step-4">
+                <h2>Prazo e Investimento</h2>
+                <p class="step-desc">Detalhes finais para o projeto.</p>
+
+                <div class="input-group">
+                    <label>Já possui Domínio e Hospedagem? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="hasDomain" value="Sim" required> Sim</label>
+                        <label><input type="radio" name="hasDomain" value="Não"> Não</label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="deadline">Prazo Desejado <span class="required">*</span></label>
+                    <input type="text" id="deadline" name="deadline" placeholder="Ex: 7 dias, 15 dias, urgente" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Faixa de Investimento <span class="required">*</span></label>
+                    <div class="radio-options column">
+                        <label class="radio-card">
+                            <input type="radio" name="investment" value="1500-3000" required>
+                            <span>R$ 1.500 a R$ 3.000</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="investment" value="3000-6000">
+                            <span>R$ 3.000 a R$ 6.000</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="investment" value="6000+">
+                            <span>R$ 6.000+</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep(3)">Voltar</button>
+                    <button type="submit" class="btn-submit" id="submit-btn" onclick="submitForm()">Enviar Briefing</button>
+                </div>
+            </div>
+            
+            <!-- Success Message Overlay -->
+            <div id="success-message" class="hidden">
+                 <div class="success-content">
+                    <div class="success-icon">✓</div>
+                    <h3>Briefing Recebido!</h3>
+                    <p>Briefing recebido com sucesso! Nossa equipe entrará em contato em breve.</p>
+                 </div>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
